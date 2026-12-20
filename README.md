@@ -1,24 +1,40 @@
-# Contratempo
+<a href="https://ykauttiz.github.io/contratempo/"><img src=".github/overview.svg" width="100%" alt="Contratempo · trecho de 0:03 a 0:06"></a>
 
-**Experimente em um minuto.** Na faixa de exemplo, escolha o verso de 0:03. Use **Repetir verso atual** e selecione o treino que aumenta a velocidade a cada duas voltas.
+**Ensaie um verso sem voltar ao início da música.** O Contratempo sincroniza áudio e letra, repete uma passagem na velocidade escolhida e exporta as marcações como legendas.
 
-[Abrir demonstração](https://ykauttiz.github.io/contratempo/) · [Portfólio do Kauê](https://ykauttiz.github.io/contratempo/portfolio/)
+[**Abrir a sala de ensaio ↗**](https://ykauttiz.github.io/contratempo/) · [Testes](https://github.com/ykauttiz/contratempo/actions) · [Contribuir](CONTRIBUTING.md) · [Portfólio](https://ykauttiz.github.io/contratempo/portfolio/)
 
-![Contratempo · sala de ensaio](cover.svg)
+## Experimente com *Depois da chuva*
 
-Abra uma gravação, volte ao verso que escapou e ensaie de novo mais devagar. O **Contratempo** usa as marcações de tempo de um arquivo LRC para acompanhar uma música. No navegador, a própria gravação marca o tempo.
+1. Dê play e escolha o segundo verso da [letra de exemplo](demo.lrc), em **0:03**.
+2. Ative **Repetir verso atual** ou marque A em 0:03 e B em 0:06.
+3. Reduza a velocidade para **0,75×**. No treino progressivo, escolha duas ou quatro voltas antes de acelerar.
 
-**[Abrir o Contratempo](https://ykauttiz.github.io/contratempo/)** · Letra e acompanhamento instrumental originais. Aperte play, escolha um verso ou reduza a velocidade para 0,75×.
+[![Player com a letra sincronizada e os controles de ensaio](assets/demonstracao.webp)](https://ykauttiz.github.io/contratempo/)
 
-![Sala de ensaio com a faixa Depois da chuva e os controles de reprodução.](assets/demonstracao.webp)
+## Qual arquivo levar do ensaio?
 
-## Portfólio de cinco ferramentas
+| Destino | Formato | O que fica salvo |
+| --- | --- | --- |
+| Retomar a prática | JSON | Letra, tempos, velocidade e repetição. Selecione o áudio novamente. |
+| Continuar a sincronização | LRC | Texto e marcas de tempo editáveis. |
+| Legendar um vídeo | SRT | Blocos numerados com início e fim. |
+| Reproduzir na web | WebVTT | Legendas para um player compatível. |
 
-A [vitrine de projetos](https://ykauttiz.github.io/contratempo/portfolio/) reúne Contratempo, Fecha a Conta, Porta Fechada, Últimos 50 Metros e Rastro Curto. O quinto cartão usa uma representação gráfica do exemplo fictício (não uma captura real), com valores verificados da demonstração; cada projeto tem fluxo rápido de teste e link para o código.
+## Gerar arquivos no computador
 
-## Aparência e navegação
+Use Python 3.10 ou superior na raiz do projeto. No Windows, `py` também funciona quando o inicializador está instalado.
 
-No cabeçalho, escolha **Sistema**, **Claro** ou **Escuro**. Sistema acompanha o aparelho. O navegador guarda a escolha localmente para a próxima visita. Use Tab para chegar ao atalho de conteúdo e aos controles. As transições respeitam a preferência de movimento reduzido.
+```sh
+python lyrics.py demo.lrc --html ensaio.html
+python lyrics.py demo.lrc --srt ensaio.srt
+python lyrics.py demo.lrc --vtt ensaio.vtt
+```
+
+Abra `ensaio.html` e escolha **Usar áudio local**. Para trabalhar com outra música, substitua `demo.lrc` pelo caminho da sua letra em UTF-8.
+
+<details>
+<summary><strong>Player, sincronização e acessibilidade</strong></summary>
 
 ## Ensaie direto no navegador
 
@@ -34,23 +50,18 @@ Em **Guardar ou retomar sessão**, salve no navegador ou baixe o JSON para levar
 
 O leitor aceita `[mm:ss]`, frações de um a três dígitos, várias marcas no início da mesma linha, pausas e `[offset:250]`. Tempos fora de ordem são ordenados; versos simultâneos são agrupados. O limite do importador web é de 1 MiB e 10 mil marcações. A reprodução depende dos codecs disponíveis no navegador.
 
-## Gerar uma sala de ensaio offline
+## Tom do áudio
 
-Baixe o repositório, abra o terminal na pasta e use Python 3.10 ou superior. No Windows, você também pode usar `py` no lugar de `python`.
+Ao mudar a velocidade, escolha se quer manter o tom original da gravação ou acompanhar a mudança de velocidade. O controle aparece em navegadores que oferecem esse recurso.
 
-```sh
-python lyrics.py minha-letra.lrc --html ensaio.html
-```
+## Aparência e navegação
 
-Abra **ensaio.html** e selecione a gravação em **Usar áudio local**. Pause, arraste a posição ou clique em um verso para voltar a ele. A página funciona offline e lê o áudio no próprio dispositivo. A precisão depende dos timestamps da sua letra.
+No cabeçalho, escolha **Sistema**, **Claro** ou **Escuro**. Sistema acompanha o aparelho. O navegador guarda a escolha localmente para a próxima visita. Use Tab para chegar ao atalho de conteúdo e aos controles. As transições respeitam a preferência de movimento reduzido.
 
-## Usar a letra em vídeo
+</details>
 
-```sh
-python lyrics.py minha-letra.lrc --vtt legendas.vtt
-```
-
-Cada legenda vai até a próxima marcação. Uma linha vazia indica silêncio. Se o último verso não tiver marca de fim, ele recebe três segundos. Os comandos de exportação criam arquivos novos e preservam os existentes.
+<details>
+<summary><strong>Terminal, duração das legendas e Discord</strong></summary>
 
 ## Acompanhar no terminal
 
@@ -61,6 +72,18 @@ python lyrics.py demo.lrc
 Para escolher a duração do último verso sem uma marca de fim, acrescente `--last-duration 2.5` à exportação SRT ou WebVTT.
 
 O modo terminal tem relógio próprio. Inicie a gravação separadamente ou use `--start 45` para começar no segundo 45.
+
+## Usar a letra em vídeo
+
+```sh
+python lyrics.py minha-letra.lrc --vtt legendas.vtt
+```
+
+Cada legenda vai até a próxima marcação. Uma linha vazia indica silêncio. Se o último verso não tiver marca de fim, ele recebe três segundos. Os comandos de exportação criam arquivos novos e preservam os existentes.
+
+## Legendas SubRip
+
+Use `python lyrics.py demo.lrc --srt ensaio.srt` para gerar legendas numeradas em UTF-8. A conversão respeita as pausas da letra. Se o arquivo de destino já existir, o comando encerra sem sobrescrevê-lo.
 
 ## Compartilhar no Discord
 
@@ -73,13 +96,16 @@ python lyrics.py demo.lrc --client-id SEU_APPLICATION_ID
 
 O aplicativo usa Rich Presence local. O terminal acompanha cada linha e a presença envia no máximo uma atualização a cada 15 segundos. Use uma faixa mais longa para observar várias atualizações. A sessão termina no último timestamp. Adicione uma linha com o horário final em branco para manter o último verso até o fim da música.
 
-## English quick start
+</details>
 
-Open the [live rehearsal demo](https://ykauttiz.github.io/contratempo/), or export your own offline rehearsal page with `python lyrics.py song.lrc --html practice.html`. Choose your audio file, slow it down, and select a line to seek. Export subtitles with `--vtt subtitles.vtt`. Run `python lyrics.py demo.lrc` for an offline, timed lyric preview. Start your audio separately. Use your own UTF-8 LRC file or add `--start SECONDS` to seek. Optional Discord desktop sharing uses an application ID. Personal account tokens are never required.
+## Privacidade, segurança e contribuição
 
-## Desenvolvimento
+A página abre o áudio e a letra escolhidos no próprio navegador e não os envia a nenhum servidor. A sessão e a biblioteca guardadas no navegador contêm título, letra, posição, velocidade e pontos do laço, nunca o áudio. A presença no Discord é opcional e só roda quando você executa `lyrics.py` com `--client-id`.
 
-`python -m unittest -v` verifica timestamps repetidos, offset, linhas simultâneas, silêncio, retomada e intervalo de publicação. [Histórico](CHANGELOG.md) · [MIT](LICENSE)
+Para relatar uma falha, veja [SECURITY.md](SECURITY.md). Para propor mudanças, veja [CONTRIBUTING.md](CONTRIBUTING.md). Use somente dados fictícios ou anonimizados em issues e pull requests.
+
+<details>
+<summary><strong>Arquitetura, testes e publicação</strong></summary>
 
 ## Como o código segue a música
 
@@ -91,13 +117,9 @@ Em `exports.py`, a mesma linha do tempo gera tanto a folha de ensaio quanto as l
 
 Para reproduzir a verificação, execute `python -m unittest -v` na raiz. Uma das verificações compara a página publicada ao resultado de gerar a demo novamente. Para relatar um problema, inclua um trecho LRC fictício, o segundo em que ocorreu e o comportamento esperado.
 
-## Legendas SubRip
+## Desenvolvimento
 
-Use `python lyrics.py demo.lrc --srt ensaio.srt` para gerar legendas numeradas em UTF-8. A conversão respeita as pausas da letra. Se o arquivo de destino já existir, o comando encerra sem sobrescrevê-lo.
-
-## Tom do áudio
-
-Ao mudar a velocidade, escolha se quer manter o tom original da gravação ou acompanhar a mudança de velocidade. O controle aparece em navegadores que oferecem esse recurso.
+`python -m unittest -v` verifica timestamps repetidos, offset, linhas simultâneas, silêncio, retomada e intervalo de publicação. [Histórico](CHANGELOG.md) · [MIT](LICENSE)
 
 ## Editar o site e verificar
 
@@ -115,12 +137,15 @@ Guarde ensaios com nomes diferentes na biblioteca local. Cada entrada recupera l
 
 Treino progressivo no loop A/B: escolha duas ou quatro voltas para avançar ao próximo nível de velocidade. O contador acompanha o trecho durante a reprodução.
 
-## Privacidade, segurança e contribuição
-
-A página abre o áudio e a letra escolhidos no próprio navegador e não os envia a nenhum servidor. A sessão e a biblioteca guardadas no navegador contêm título, letra, posição, velocidade e pontos do laço, nunca o áudio. A presença no Discord é opcional e só roda quando você executa `lyrics.py` com `--client-id`.
-
-Para relatar uma falha, veja [SECURITY.md](SECURITY.md). Para propor mudanças, veja [CONTRIBUTING.md](CONTRIBUTING.md). Use somente dados fictícios ou anonimizados em issues e pull requests.
-
 ## Publicar uma versão
 
 Atualize `RELEASE.md` com as mudanças verificadas. Para marcar uma entrega, use na branch principal um commit com o título `release(vAAAA.MM.DD) Título da atualização`. Para uma segunda edição no mesmo dia, acrescente um número à versão, como `vAAAA.MM.DD.1`. O GitHub Actions publica a release após a aprovação dos testes. Commits comuns continuam atualizando o site.
+
+</details>
+
+<details>
+<summary><strong>English · Quick start</strong></summary>
+
+Open the [live rehearsal demo](https://ykauttiz.github.io/contratempo/), or export your own offline rehearsal page with `python lyrics.py song.lrc --html practice.html`. Choose your audio file, slow it down, and select a line to seek. Export subtitles with `--vtt subtitles.vtt`. Run `python lyrics.py demo.lrc` for an offline, timed lyric preview. Start your audio separately. Use your own UTF-8 LRC file or add `--start SECONDS` to seek. Optional Discord desktop sharing uses an application ID. Personal account tokens are never required.
+
+</details>
