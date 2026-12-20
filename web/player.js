@@ -141,18 +141,42 @@ function build() {
   render();
 }
 let laps = 0;
-function resetTraining() { laps = 0; $("training-count").textContent = ""; }
+function resetTraining() {
+  laps = 0;
+  const goal = Number($("lap-goal").value);
+  const meter = $("lap-progress");
+  meter.hidden = !goal || pointB === null;
+  meter.max = goal || 1;
+  meter.value = 0;
+  $("training-count").textContent = meter.hidden ? "" : "0 / " + goal;
+}
+$("lap-goal").onchange = resetTraining;
 $("training").onchange = resetTraining;
 function repeatPassage() {
   audio.currentTime = pointA;
   const every = Number($("training").value);
-  if (!every) return;
+  const goal = Number($("lap-goal").value);
+  if (!every && !goal) return true;
   laps++;
+  if (goal) {
+    $("lap-progress").value = laps;
+    if (laps >= goal) {
+      audio.pause();
+      $("training-count").textContent = goal + " / " + goal + " · Meta atingida";
+      tell("Trecho concluído. Dê play para iniciar outra série.");
+      return false;
+    }
+    if (!every) {
+      $("training-count").textContent = laps + " / " + goal;
+      return true;
+    }
+  }
   const speed = $("speed");
   if (laps % every === 0 && speed.selectedIndex < speed.options.length-1) {
     speed.selectedIndex++; audio.playbackRate = Number(speed.value);
   }
-  $("training-count").textContent = "Volta " + laps + " · " + speed.selectedOptions[0].textContent;
+  $("training-count").textContent = "Volta " + laps + (goal ? " / " + goal : "") + " · " + speed.selectedOptions[0].textContent;
+  return true;
 }
 function updateLoop() {
   resetTraining();
@@ -188,10 +212,12 @@ function tick() {
 }
 let frame = 0, pendingSession = null;
 function animate() { tick(); if (!audio.paused) frame = requestAnimationFrame(animate); }
-audio.onplay = () => { document.body.classList.add("playing"); cancelAnimationFrame(frame); animate(); };
+audio.onplay = () => {
+  if (laps && laps === Number($("lap-goal").value)) resetTraining();
+  document.body.classList.add("playing"); cancelAnimationFrame(frame); animate(); };
 audio.onpause = () => { document.body.classList.remove("playing"); cancelAnimationFrame(frame); };
 audio.onended = () => {
-  if (pointB !== null) { repeatPassage(); audio.play().catch(() => tell("Pressione play para continuar.")); }
+  if (pointB !== null && repeatPassage()) { audio.play().catch(() => tell("Pressione play para continuar.")); }
 };
 audio.ontimeupdate = tick;
 audio.onseeked = render;

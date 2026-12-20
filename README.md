@@ -12,6 +12,8 @@
 
 [![Player com a letra sincronizada e os controles de ensaio](assets/demonstracao.webp)](https://ykauttiz.github.io/contratempo/)
 
+Em **Meta de repetições**, escolha 2, 4 ou 8 voltas. O player volta ao início do trecho e pausa ao atingir a meta. Dê play para outra série. A meta vale para a aba atual. A [coleção de seis projetos](https://ykauttiz.github.io/contratempo/portfolio/) inclui filtros por área.
+
 ## Qual arquivo levar do ensaio?
 
 | Destino | Formato | O que fica salvo |

@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio com cinco ferramentas: música, conciliação de repasses, permissões no Discord, acessibilidade urbana e diagnóstico de rede.">
+  <meta name="description" content="Portfólio com seis projetos de Kauê Igor. Ensaio musical, leitura, repasses, permissões no Discord, acessibilidade urbana e diagnóstico de rede.">
   <meta name="theme-color" content="#171816">
-  <title>Kauê · Projetos</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Kauê Igor · Projetos</title>
+  <meta property="og:title" content="Kauê Igor · Seis projetos para experimentar">
+  <meta property="og:image" content="https://ykauttiz.github.io/contratempo/portfolio/serra.webp">
+  <meta property="og:description" content="Do ensaio de um verso à vistoria de uma calçada. Escolha um projeto e teste no navegador.">
+  <link rel="stylesheet" href="style.css?v=colecao6">
 </head>
 <body>
   <a class="skip" href="#projetos">Ir para os projetos</a>
@@ -44,20 +47,28 @@
 </header>
   <main class="shell">
     <section class="intro" aria-labelledby="titulo">
-      <p class="label">Portfólio · ykauttiz</p>
-      <h1 id="titulo">Ferramentas para<br> o dia a dia<span>.</span></h1>
-      <p>Sou o Kauê, desenvolvedor brasileiro em formação. Uso Python e JavaScript para criar ferramentas que você pode experimentar direto no navegador.</p>
+      <img class="summit" src="serra.webp" alt="" width="1254" height="1254" fetchpriority="high">
+      <p class="label">Kauê Igor　/　Seis projetos</p>
+      <h1 id="titulo">Do ensaio<br> à rua<span>.</span></h1>
+      <p>Repita um verso, folheie um livro ou registre uma barreira na calçada. Criei estas experiências em JavaScript e Python para você testar no navegador.</p>
       <a class="primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
     </section>
     <section id="projetos" aria-labelledby="selecionados">
       <h2 id="selecionados">Projetos</h2>
+      <div id="topics" hidden role="group" aria-label="Filtrar projetos">
+        <button type="button" data-topic="all" aria-pressed="true">Todos</button>
+        <button type="button" data-topic="music library" aria-pressed="false">Música e leitura</button>
+        <button type="button" data-topic="accounts field" aria-pressed="false">Trabalho e campo</button>
+        <button type="button" data-topic="access network" aria-pressed="false">Comunidades e web</button>
+        <span id="project-count" role="status"></span>
+      </div>
       <div class="projects">
         <article class="project music">
           <a class="preview" href="../"><img src="contratempo.webp" width="1280" height="840" alt="Abrir Contratempo. Sala de ensaio com letra sincronizada e controles de reprodução."></a>
           <div class="project-copy">
             <p class="label">Música</p><h3>Contratempo</h3>
             <p>Repita um verso no seu ritmo. Ajuste a letra enquanto ouve a gravação e exporte as marcações.</p>
-            <details><summary>O que testar</summary><p>Na faixa de exemplo, marque de 0:03 a 0:06 e escolha um aumento de velocidade a cada duas voltas.</p></details>
+            <details><summary>O que testar</summary><p>Marque de 0:03 a 0:06, escolha a meta de duas voltas e dê play. O áudio pausa ao concluir a série.</p></details>
             <div class="links"><a href="../">Abrir ensaio ↗</a><a href="https://github.com/ykauttiz/contratempo">Código</a></div>
           </div>
         </article>
@@ -66,7 +77,7 @@
           <div class="project-copy">
             <p class="label">Delivery</p><h3>Fecha a Conta</h3>
             <p>Confira taxas, estornos e repasses de delivery. Rastreie cada diferença até a linha do extrato.</p>
-            <details><summary>O que testar</summary><p>Abra o exemplo fictício e confira por que o pedido 0019 ficou R$ 1,50 abaixo do previsto.</p></details>
+            <details><summary>O que testar</summary><p>Abra o pedido 0019 e confira os R$ 1,50 de diferença no repasse e os R$ 0,50 no depósito.</p></details>
             <div class="links"><a href="https://ykauttiz.github.io/fecha-a-conta/">Abrir conferência ↗</a><a href="https://github.com/ykauttiz/fecha-a-conta">Código</a></div>
           </div>
         </article>
@@ -86,6 +97,15 @@
             <p>Registre barreiras na calçada, na travessia e no embarque. Acompanhe a correção até a próxima vistoria.</p>
             <details><summary>O que testar</summary><p>Abra o exemplo fictício, registre a correção da calçada e confira a mudança de etapa.</p></details>
             <div class="links"><a href="https://ykauttiz.github.io/ultimos-50-metros/">Abrir caderno ↗</a><a href="https://github.com/ykauttiz/ultimos-50-metros">Código</a></div>
+          </div>
+        </article>
+        <article class="project library">
+          <a class="preview" href="https://ykauttiz.github.io/biblioteca/"><img src="biblioteca.webp" width="1280" height="800" loading="lazy" alt="Abrir Biblioteca. Um volume de marfim entre lombadas cinza."></a>
+          <div class="project-copy">
+            <p class="label">Leitura</p><h3>Biblioteca</h3>
+            <p>Abra o único livro em cores. Arraste uma página pela borda e ouça a trilha escolhida pelo horário de Brasília.</p>
+            <details><summary>O que testar</summary><p>Toque na numeração do leitor, escolha uma página e guarde a posição com a fita.</p></details>
+            <div class="links"><a href="https://ykauttiz.github.io/biblioteca/">Entrar na estante ↗</a><a href="https://github.com/ykauttiz/biblioteca">Código</a></div>
           </div>
         </article>
         <article class="project network">
@@ -110,5 +130,26 @@
     </section>
   </main>
   <footer class="shell masthead"><strong>Kauê · ykauttiz</strong><a href="https://github.com/ykauttiz/ykauttiz/blob/main/ROADMAP.md">Entregas e testes ↗</a></footer>
+  <script>
+    const topics = document.querySelector("#topics");
+    const cards = [...document.querySelectorAll(".project")];
+    function filterProjects(button) {
+      const choices = button.dataset.topic.split(" ");
+      for (const card of cards) {
+        card.hidden = !choices.includes("all") && !choices.some(name => card.classList.contains(name));
+      }
+      for (const option of topics.querySelectorAll("button")) {
+        option.setAttribute("aria-pressed",String(option === button));
+      }
+      document.querySelector("#project-count").textContent =
+        cards.filter(card => !card.hidden).length + " de " + cards.length;
+    }
+    topics.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (button) filterProjects(button);
+    });
+    filterProjects(topics.querySelector("button"));
+    topics.hidden = false;
+  </script>
 </body>
 </html>

@@ -124,6 +124,13 @@ with sync_playwright() as engine, TemporaryDirectory() as folder:
         page.locator("audio").evaluate("el => {el.currentTime = 5.9; return el.play()}")
         page.wait_for_function("!audio.paused && audio.currentTime >= 3 && audio.currentTime < 4")
         expect(page.locator("#training-count")).to_contain_text("Volta")
+        page.locator("#lap-goal").select_option("2")
+        for lap in (1,2):
+            page.locator("audio").evaluate("el => { el.currentTime = 5.94; }")
+            page.wait_for_function("n => document.querySelector('#lap-progress').value === n",arg=lap)
+        expect(page.locator("#training-count")).to_contain_text("Meta atingida")
+        assert page.locator("audio").evaluate("el => el.paused")
+        page.locator("#lap-goal").select_option("0")
         page.locator("audio").evaluate("el => el.pause()")
         page.locator("#clear").click()
         page.locator("#lines button").nth(1).focus()
@@ -198,10 +205,18 @@ with sync_playwright() as engine, TemporaryDirectory() as folder:
         assert page.evaluate("location.hash === '#projetos'")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         projects = page.locator(".project")
-        expect(projects).to_have_count(5)
+        expect(projects).to_have_count(6)
+        for topic, pair in enumerate([("music","library"),("accounts","field"),("access","network")],1):
+            page.locator("#topics button").nth(topic).click()
+            expect(page.locator(".project:visible")).to_have_count(2)
+            for name in pair:
+                expect(page.locator(".project." + name)).to_be_visible()
+        page.locator("#topics button").first.click()
+        expect(page.locator(".project:visible")).to_have_count(6)
+        assert page.locator(".summit").evaluate("image => image.naturalWidth > 0")
         if width == 1280:
-            assert page.locator(".network").bounding_box()["width"] > projects.first.bounding_box()["width"] * 1.8
-            assert abs(page.locator(".network-preview").bounding_box()["y"] - page.locator(".network .project-copy").bounding_box()["y"]) < 2
+            assert abs(page.locator(".network").bounding_box()["width"] - projects.first.bounding_box()["width"]) < 2
+            assert abs(page.locator(".network").bounding_box()["y"] - page.locator(".library").bounding_box()["y"]) < 2
 
         expect(page.get_by_role('link',name='Abrir Rastro Curto, ferramenta de comparação de capturas de rede')).to_have_attribute('href','https://ykauttiz.github.io/rastro-curto/')
         for project in projects.all():

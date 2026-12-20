@@ -89,7 +89,7 @@ footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
   :root[data-theme="light"] .skip { background: var(--surface) }
 }
 
-/* Quinto produto: preview editorial do cenário fictício, sem screenshot inventada. */
+/* Comparação de rede com os percentuais do exemplo. */
 .network { --accent: #9cdbb9 }
 .network-preview {
   display:block; min-height:0;aspect-ratio:16/9;
@@ -115,15 +115,47 @@ footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
 }
 @media(prefers-reduced-motion:no-preference){
   .network-preview .network-rule>span{transition:width .3s ease}
-  .network-preview:hover .network-rule>span{width:45%}
+  .network-preview:hover .network-rule>span{filter:brightness(1.18)}
 }
 
+:root:not([data-theme=light]) {background:#0d0e10;--gold:#ff8561;--line:#343438;--muted:#c5c2bf}
+:root:not([data-theme=light]) .project {background:#17181b}
+.intro {position:relative;isolation:isolate;padding-block:clamp(2.5rem,6vw,6rem)}
+.summit {position:absolute;right:0;top:50%;translate:0 -50%;width:46%;height:90%;object-fit:cover;object-position:50% 43%;z-index:-1;border-radius:1rem}
+.intro h1 {font-size:clamp(2.5rem,6.8vw,6rem);letter-spacing:-.055em}
+.intro>p:not(.label) {max-width:min(42ch,49%)}
+.primary,.project,.brand span {border-radius:12px}
+.project {display:flex;flex-direction:column}
+.project[hidden] {display:none}
+.project-copy {flex:auto;display:flex;flex-direction:column}
+.project-copy .links {margin-top:auto;padding-top:1rem}
+.library {--accent:#efadad}
+.network-preview {aspect-ratio:16/9}
+.network .network-art {min-height:100%;padding:1.2rem;gap:.5rem}
+#topics:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-block:1.5rem}
+#topics button {padding:.65rem 1rem;border:1px solid var(--line);border-radius:2rem;background:transparent;color:inherit;font:inherit;font-size:.9rem;cursor:pointer;min-height:44px}
+#topics button[aria-pressed=true] {background:var(--gold);color:#21130e;border-color:transparent}
+:root[data-theme=light] #topics button[aria-pressed=true] {background:#31231e;color:#fff}
+#project-count {color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+@media(max-width:700px) {
+ .intro {display:flex;flex-direction:column;align-items:flex-start}
+ .intro h1 {font-size:clamp(2.55rem,11vw,4.8rem)}
+ .intro>p:not(.label) {max-width:100%}
+ .summit {position:static;translate:none;order:1;height:clamp(10rem,52vw,20rem);width:100%;margin-top:2rem;object-position:50% 39%}
+ #topics button {font-size:.84rem;padding-inline:.8rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .summit {animation:altitude 1.1s cubic-bezier(.17,.81,.25,1) both}
+ @keyframes altitude {from{opacity:.2;clip-path:inset(12% 6% round 20px)}to{opacity:1;clip-path:inset(0 round 16px)}}
+ .project {animation:enter .36s ease-out both;transition:border-color .22s,box-shadow .22s}
+ .project:hover,.project:focus-within {border-color:var(--accent);box-shadow:0 15px 40px #0002}
+ #topics button,.primary {transition:transform .18s,background-color .25s}
+ #topics button:active,.primary:active {transform:scale(.97)}
+}
 
-/* A quinta ferramenta fecha a grelha em tela larga, sem coluna vazia. */
-@media(min-width:780px){
-  .project.network{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-  .network .network-preview{min-height:300px;aspect-ratio:auto}
-  .network .network-art{width:100%;max-width:670px;margin-inline:auto}
-  .network .project-copy{border-top:0;border-left:3px solid var(--accent);display:flex;flex-direction:column;justify-content:center}
-  .network .project-copy .links{margin-top:.85rem}
+:root[data-theme=light] .primary {background:#753316;color:white}
+.project .network-preview {min-height:14rem}
+.project .network-stat {flex-wrap:wrap}
+@media(min-width:701px) and (max-width:940px){
+ .intro h1 {font-size:6.1vw}
 }

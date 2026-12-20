@@ -103,6 +103,16 @@ section[id], h2[id] { scroll-margin-top:1rem }
   :root[data-theme="light"] .skip:focus { background: var(--ink); color: var(--surface) }
 
 }
+
+#lap-progress { width:100%; height:.65rem; accent-color:var(--coral); margin:.8rem 0 }
+#training-count { font-variant-numeric:tabular-nums; font-weight:700 }
+@media(prefers-reduced-motion:no-preference) {
+  .sleeve .jacket { animation: sleeve-arrival .75s cubic-bezier(.16,1,.3,1) both }
+  @keyframes sleeve-arrival { from { opacity:0; translate:24px 6px; rotate:5deg } }
+  .monitor:has(#lap-progress:not([hidden])) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--coral) 55%,transparent) }
+  .transport button { transition:translate .2s ease,background-color .2s }
+  .transport button:active { translate:0 2px }
+}
 </style>
 </head>
 <body>
@@ -149,7 +159,7 @@ section[id], h2[id] { scroll-margin-top:1rem }
 <label class="font-size" hidden id="font-control">Tamanho da letra<input id="font" type="range" min="70" max="160" value="100"></label>
 <div class="settings"><label>Velocidade<select id="speed"><option value=".5">0,5×</option><option value=".75">0,75×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
 <label id="pitch-control" hidden>Tom do áudio<select id="pitch"><option value="preserve">Manter original</option><option value="vary">Variar com a velocidade</option></select></label></div>
-<fieldset><legend>Repetir um trecho</legend><div class="actions"><label>Treino de velocidade<select id="training"><option value="0">Desligado</option><option value="2">Aumentar a cada 2 voltas</option><option value="4">Aumentar a cada 4 voltas</option></select></label><output id="training-count"></output><button id="verse-loop">Repetir verso atual</button><button id="mark-a">Marcar A</button><button id="mark-b">Marcar B</button><button id="clear" disabled>Limpar</button></div><small id="range">Marque o início e depois o fim durante o ensaio.</small></fieldset>
+<fieldset><legend>Repetir um trecho</legend><div class="actions"><label>Treino de velocidade<select id="training"><option value="0">Desligado</option><option value="2">Aumentar a cada 2 voltas</option><option value="4">Aumentar a cada 4 voltas</option></select></label><label>Meta de repetições<select id="lap-goal"><option value="0">Sem limite</option><option value="2">2 voltas</option><option value="4">4 voltas</option><option value="8">8 voltas</option></select></label><output id="training-count"></output><button id="verse-loop">Repetir verso atual</button><button id="mark-a">Marcar A</button><button id="mark-b">Marcar B</button><button id="clear" disabled>Limpar</button></div><progress id="lap-progress" aria-label="Voltas concluídas" hidden></progress><small id="range">Marque o início e depois o fim durante o ensaio.</small></fieldset>
 </section>
 <section class="queue" id="fila"><h2>Versos</h2><label>Buscar na letra<input id="verse-search" type="search" placeholder="Palavra ou trecho" aria-controls="lines"></label><p id="verse-count" role="status"></p><ol id="lines" aria-label="Ir para um verso"></ol><nav class="queue-tools" id="queue-pages" aria-label="Páginas da letra" hidden><button id="queue-back">Anterior</button><span id="queue-page"></span><button id="queue-forward">Próxima</button></nav></section>
 </div>
@@ -305,18 +315,42 @@ function build() {
   render();
 }
 let laps = 0;
-function resetTraining() { laps = 0; $("training-count").textContent = ""; }
+function resetTraining() {
+  laps = 0;
+  const goal = Number($("lap-goal").value);
+  const meter = $("lap-progress");
+  meter.hidden = !goal || pointB === null;
+  meter.max = goal || 1;
+  meter.value = 0;
+  $("training-count").textContent = meter.hidden ? "" : "0 / " + goal;
+}
+$("lap-goal").onchange = resetTraining;
 $("training").onchange = resetTraining;
 function repeatPassage() {
   audio.currentTime = pointA;
   const every = Number($("training").value);
-  if (!every) return;
+  const goal = Number($("lap-goal").value);
+  if (!every && !goal) return true;
   laps++;
+  if (goal) {
+    $("lap-progress").value = laps;
+    if (laps >= goal) {
+      audio.pause();
+      $("training-count").textContent = goal + " / " + goal + " · Meta atingida";
+      tell("Trecho concluído. Dê play para iniciar outra série.");
+      return false;
+    }
+    if (!every) {
+      $("training-count").textContent = laps + " / " + goal;
+      return true;
+    }
+  }
   const speed = $("speed");
   if (laps % every === 0 && speed.selectedIndex < speed.options.length-1) {
     speed.selectedIndex++; audio.playbackRate = Number(speed.value);
   }
-  $("training-count").textContent = "Volta " + laps + " · " + speed.selectedOptions[0].textContent;
+  $("training-count").textContent = "Volta " + laps + (goal ? " / " + goal : "") + " · " + speed.selectedOptions[0].textContent;
+  return true;
 }
 function updateLoop() {
   resetTraining();
@@ -352,10 +386,12 @@ function tick() {
 }
 let frame = 0, pendingSession = null;
 function animate() { tick(); if (!audio.paused) frame = requestAnimationFrame(animate); }
-audio.onplay = () => { document.body.classList.add("playing"); cancelAnimationFrame(frame); animate(); };
+audio.onplay = () => {
+  if (laps && laps === Number($("lap-goal").value)) resetTraining();
+  document.body.classList.add("playing"); cancelAnimationFrame(frame); animate(); };
 audio.onpause = () => { document.body.classList.remove("playing"); cancelAnimationFrame(frame); };
 audio.onended = () => {
-  if (pointB !== null) { repeatPassage(); audio.play().catch(() => tell("Pressione play para continuar.")); }
+  if (pointB !== null && repeatPassage()) { audio.play().catch(() => tell("Pressione play para continuar.")); }
 };
 audio.ontimeupdate = tick;
 audio.onseeked = render;

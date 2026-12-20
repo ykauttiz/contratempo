@@ -97,3 +97,13 @@ section[id], h2[id] { scroll-margin-top:1rem }
   :root[data-theme="light"] .skip:focus { background: var(--ink); color: var(--surface) }
 
 }
+
+#lap-progress { width:100%; height:.65rem; accent-color:var(--coral); margin:.8rem 0 }
+#training-count { font-variant-numeric:tabular-nums; font-weight:700 }
+@media(prefers-reduced-motion:no-preference) {
+  .sleeve .jacket { animation: sleeve-arrival .75s cubic-bezier(.16,1,.3,1) both }
+  @keyframes sleeve-arrival { from { opacity:0; translate:24px 6px; rotate:5deg } }
+  .monitor:has(#lap-progress:not([hidden])) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--coral) 55%,transparent) }
+  .transport button { transition:translate .2s ease,background-color .2s }
+  .transport button:active { translate:0 2px }
+}
