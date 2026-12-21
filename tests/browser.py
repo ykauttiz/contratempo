@@ -113,6 +113,11 @@ with sync_playwright() as engine, TemporaryDirectory() as folder:
         page.locator("#lines button").nth(1).click()
         page.locator("#verse-loop").click()
         expect(page.locator("#range")).to_contain_text("00:03.000 até 00:06.000")
+        page.wait_for_function("""() => {
+          const audio = document.querySelector("audio");
+          const ratio = new DOMMatrix(getComputedStyle(document.querySelector("#groove-fill")).transform).a;
+          return ratio > 0 && Math.abs(ratio - audio.currentTime / audio.duration) < .02;
+        }""")
         page.locator("#clear").click()
         page.locator("#wave-load").click()
         expect(page.locator("#wave-box")).to_be_visible()
@@ -206,6 +211,8 @@ with sync_playwright() as engine, TemporaryDirectory() as folder:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         projects = page.locator(".project")
         expect(projects).to_have_count(6)
+        expect(page.locator(".poster")).to_have_count(5)
+        expect(page.locator(".landscape")).to_be_visible()
         for topic, pair in enumerate([("music","library"),("accounts","field"),("access","network")],1):
             page.locator("#topics button").nth(topic).click()
             expect(page.locator(".project:visible")).to_have_count(2)

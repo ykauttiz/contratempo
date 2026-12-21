@@ -56,6 +56,10 @@ function render() {
   const next = score.lines[index + 1]?.[1];
   $("next").textContent = next ? "A seguir · " + next : "";
   selected = index;
+  if (!calm.matches && !audio.paused && $("current").animate) {
+    $("current").animate([{opacity:.58,translate:"0 5px"},{opacity:1,translate:"0 0"}],
+      {duration:210,easing:"ease-out"});
+  }
 }
 const queueSize = 60;
 let queuePage = 0, matches = [], searchIndex = [];
@@ -205,7 +209,24 @@ $("mark-b").onclick = () => {
 };
 function clearLoop() { pointA = pointB = null; updateLoop(); }
 $("clear").onclick = () => { clearLoop(); tell("Repetição desligada."); };
+// Follow media time, including seeks and A/B loops. Do not start a second animation loop.
+const dial = $("stylus");
+const groove = $("groove-fill");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let lastGroove = -1;
+function syncDeck() {
+  const fraction = Number.isFinite(audio.duration) && audio.duration > 0 ?
+    Math.min(1, Math.max(0, audio.currentTime / audio.duration)) : 0;
+  const step = Math.round(fraction * (calm.matches ? 100 : 1000));
+  if (step === lastGroove) return;
+  lastGroove = step;
+  groove.style.transform = "scaleX(" + fraction + ")";
+  dial.style.setProperty("--needle-angle", (fraction * 24) + "deg");
+}
+audio.addEventListener("emptied",syncDeck);
+audio.addEventListener("seeked",syncDeck);
 function tick() {
+  syncDeck();
   if (!$("wave-box").hidden && audio.duration > 0) $("wave-seek").value = Math.round(audio.currentTime / audio.duration * 1000);
   if (pointB !== null && !audio.paused && audio.currentTime >= pointB) repeatPassage();
   render();

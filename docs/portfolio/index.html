@@ -9,7 +9,7 @@
   <meta property="og:title" content="Kauê Igor · Seis projetos para experimentar">
   <meta property="og:image" content="https://ykauttiz.github.io/contratempo/portfolio/serra.webp">
   <meta property="og:description" content="Do ensaio de um verso à vistoria de uma calçada. Escolha um projeto e teste no navegador.">
-  <link rel="stylesheet" href="style.css?v=colecao6">
+  <link rel="stylesheet" href="style.css?v=colecao-motion2">
 </head>
 <body>
   <a class="skip" href="#projetos">Ir para os projetos</a>
@@ -47,14 +47,22 @@
 </header>
   <main class="shell">
     <section class="intro" aria-labelledby="titulo">
-      <img class="summit" src="serra.webp" alt="" width="1254" height="1254" fetchpriority="high">
+      <div class="landscape" aria-hidden="true"><img class="summit" src="serra.webp" alt="" width="1254" height="1254" fetchpriority="high">
+        <svg class="orbits" viewBox="0 0 480 480" fill="none" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#ffebd2" stroke-width=".8" opacity=".56" transform="rotate(-24 240 226)">
+            <ellipse cx="240" cy="226" rx="288" ry="99" pathLength="1"/>
+            <ellipse cx="240" cy="226" rx="308" ry="111" pathLength="1" opacity=".4"/>
+          </g>
+        </svg>
+        <div class="horizon"></div>
+      </div>
       <p class="label">Kauê Igor　/　Seis projetos</p>
-      <h1 id="titulo">Do ensaio<br> à rua<span>.</span></h1>
-      <p>Repita um verso, folheie um livro ou registre uma barreira na calçada. Criei estas experiências em JavaScript e Python para você testar no navegador.</p>
+      <h1 id="titulo"><span class="title-row">Do ensaio</span><span class="title-row"><em>à rua</em><b>.</b></span></h1>
+      <p>Uma sala de ensaio, uma estante e quatro ferramentas para o dia a dia. Escolha um projeto e experimente no navegador.</p>
       <a class="primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
     </section>
     <section id="projetos" aria-labelledby="selecionados">
-      <h2 id="selecionados">Projetos</h2>
+      <h2 id="selecionados">Projetos selecionados</h2>
       <div id="topics" hidden role="group" aria-label="Filtrar projetos">
         <button type="button" data-topic="all" aria-pressed="true">Todos</button>
         <button type="button" data-topic="music library" aria-pressed="false">Música e leitura</button>
@@ -64,7 +72,7 @@
       </div>
       <div class="projects">
         <article class="project music">
-          <a class="preview" href="../"><img src="contratempo.webp" width="1280" height="840" alt="Abrir Contratempo. Sala de ensaio com letra sincronizada e controles de reprodução."></a>
+          <a class="preview" href="../"><img src="contratempo.webp" width="1280" height="840" alt="Abrir Contratempo. Sala de ensaio com letra sincronizada e controles de reprodução."><span class="poster" aria-hidden="true"><div class="record-art"><i></i></div><span class="sleeve-art">Depois<br>da chuva<small>00:03　 /　 00:06</small></span></span></a>
           <div class="project-copy">
             <p class="label">Música</p><h3>Contratempo</h3>
             <p>Repita um verso no seu ritmo. Ajuste a letra enquanto ouve a gravação e exporte as marcações.</p>
@@ -73,7 +81,7 @@
           </div>
         </article>
         <article class="project accounts">
-          <a class="preview" href="https://ykauttiz.github.io/fecha-a-conta/"><img src="fecha-a-conta.webp" width="1280" height="850" alt="Abrir Fecha a Conta. Resumo de repasses e diferenças da loja de exemplo."></a>
+          <a class="preview" href="https://ykauttiz.github.io/fecha-a-conta/"><img src="fecha-a-conta.webp" width="1280" height="850" alt="Abrir Fecha a Conta. Resumo de repasses e diferenças da loja de exemplo."><span class="poster" aria-hidden="true"><div class="ticket-art"><small>FC　/　0017</small><span>R$ 85,00</span><span>− R$ 10,20</span><span>− R$ 5,00</span><strong>R$ 69,80</strong></div></span></a>
           <div class="project-copy">
             <p class="label">Delivery</p><h3>Fecha a Conta</h3>
             <p>Confira taxas, estornos e repasses de delivery. Rastreie cada diferença até a linha do extrato.</p>
@@ -82,7 +90,30 @@
           </div>
         </article>
         <article class="project access">
-          <a class="preview" href="https://ykauttiz.github.io/porta-fechada/"><img src="porta-fechada.webp" width="1280" height="850" loading="lazy" alt="Abrir Porta Fechada. Comparação antes e depois das permissões de um canal."></a>
+          <a class="preview" href="https://ykauttiz.github.io/porta-fechada/"><img src="porta-fechada.webp" width="1280" height="850" loading="lazy" alt="Abrir Porta Fechada. Comparação antes e depois das permissões de um canal."><span class="poster" aria-hidden="true">
+<svg viewBox="0 0 440 350" fill="none">
+ <defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fd9ff" stop-opacity=".35"/><stop offset="1" stop-color="#9391ff" stop-opacity=".07"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8988fd"/><stop offset="1" stop-color="#a4f6ff"/></linearGradient>
+  <g id="gate-plane"><rect width="148" height="192" rx="23" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M16 22H33M39 22H44M106 170H129" stroke="#98f6ff" stroke-width="3" stroke-linecap="round"/></g>
+ </defs>
+ <g stroke="#88c4ef" stroke-opacity=".26" stroke-dasharray="3 6">
+  <path d="M0 260 410 49M0 129 388 316M13 194 339 28M116 285 439 119M50 66 425 248"/>
+  <circle cx="225" cy="160" r="146"/><circle cx="225" cy="160" r="112"/>
+ </g>
+ <g transform="translate(230,94) skewY(-24)"><use class="far-plane" href="#gate-plane"/></g>
+ <g transform="translate(161,120) skewY(-24)"><use class="mid-plane" href="#gate-plane"/></g>
+ <g transform="translate(92,143) skewY(-24)"><g class="near-plane">
+  <use href="#gate-plane"/><rect x="6" y="6" width="136" height="180" rx="18" fill="#112743" opacity=".91"/>
+  <g stroke="#89ddff" stroke-width="7" stroke-linecap="round"><path class="shackle" d="M55 89V69a19 19 0 0 1 38 0V89"/></g>
+  <rect x="41" y="82" width="66" height="55" rx="10" fill="url(#edge)"/>
+  <path d="M74 106v12" stroke="#10253f" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="104" r="6" fill="#10253f"/>
+  <path d="M32 160H118" stroke="#79a4d5" stroke-dasharray="8 5" stroke-width="3"/>
+ </g></g>
+ <path class="access-signal" d="M18 226H69L99 211M272 145 329 116H414" stroke="#a0f3ff" stroke-width="3" pathLength="1"/>
+ <circle cx="18" cy="226" r="5" fill="#a0f3ff"/><circle cx="414" cy="116" r="5" fill="#a0f3ff"/>
+</svg></span></a>
           <div class="project-copy">
             <p class="label">Comunidades</p><h3>Porta Fechada</h3>
             <p>Simule quem pode ler e responder em canais e threads do Discord antes de mexer nas permissões.</p>
@@ -91,7 +122,36 @@
           </div>
         </article>
         <article class="project field">
-          <a class="preview" href="https://ykauttiz.github.io/ultimos-50-metros/"><img src="ultimos-50-metros.webp" width="1280" height="850" loading="lazy" alt="Abrir Últimos 50 Metros. Formulário de vistoria ao lado do histórico de ocorrências."></a>
+          <a class="preview" href="https://ykauttiz.github.io/ultimos-50-metros/"><img src="ultimos-50-metros.webp" width="1280" height="850" loading="lazy" alt="Abrir Últimos 50 Metros. Formulário de vistoria ao lado do histórico de ocorrências."><span class="poster" aria-hidden="true">
+<svg viewBox="0 0 460 320" fill="none">
+ <defs>
+  <pattern id="street-grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 18 0 36 10 18 20Z" stroke="#91e4be" stroke-opacity=".14"/></pattern>
+  <g id="building">
+    <path d="M0 0 47 -25 96 1 49 26Z" fill="#77b6a0"/>
+    <path d="M0 0 49 26V80L0 54Z" fill="#356d63"/>
+    <path d="M49 26 96 1V55L49 80Z" fill="#21453f"/>
+    <path d="M12 19 38 33M12 33 38 47M12 47 38 61" stroke="#a0d8c1" stroke-width="5" stroke-dasharray="5 5"/>
+  </g>
+  <g id="tree"><path d="M0 0V-24" stroke="#14392c" stroke-width="4"/><ellipse cy="-29" rx="11" ry="19" fill="#97d081"/><path d="M0 -48Q22 -23 0 -10" fill="#548e63"/></g>
+ </defs>
+ <path d="M-55 0H500V340H-55Z" fill="url(#street-grid)"/>
+ <path d="M12 175 223 63 450 177V191L235 306 12 190Z" fill="#12342e"/>
+ <path d="M12 175 223 63 450 177 235 292Z" fill="#47856e"/>
+ <path d="M91 215 310 107 377 140 162 254Z" fill="#183e38"/>
+ <path d="M129 235 344 123" stroke="#d9ece0" stroke-dasharray="10 9" stroke-width="2"/>
+ <path d="M184 175 251 209M193 170 260 204M202 165 269 199M211 160 278 194" stroke="#ddf2df" stroke-width="5"/>
+ <g class="blocks"><use href="#building" x="147" y="53"/><use href="#building" x="75" y="91"/>
+ <use href="#tree" x="54" y="168"/><use href="#tree" x="262" y="111"/><use href="#tree" x="369" y="192"/><use href="#tree" x="398" y="179"/></g>
+ <g stroke="#143731" stroke-width="4"><path d="M296 193V141L341 119V170M296 166 340 144"/>
+ <path d="M276 140 324 115 350 127 301 153Z" fill="#ffcf6f"/></g>
+ <path d="M82 190 163 148 276 206 325 181" stroke="#122e26" stroke-width="10" stroke-linejoin="round"/>
+ <path class="route-line" d="M82 190 163 148 276 206 325 181" stroke="#ffda78" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
+ <g class="stops" stroke="#fff8cf" stroke-width="4" fill="#193f32">
+  <circle cx="82" cy="190" r="8"/><circle cx="225" cy="180" r="8"/><circle cx="325" cy="181" r="8"/>
+ </g>
+ <g class="map-pin"><path d="M325 171Q296 142 296 124A29 29 0 1 1 354 124Q354 142 325 171" fill="#ffcf6f"/>
+ <rect x="314" y="111" width="22" height="24" rx="5" fill="#163830"/><path d="M317 117H333V125H317Z" fill="#ffebad"/><path d="M318 130H321M329 130H332" stroke="#ffebad" stroke-width="3"/></g>
+</svg></span></a>
           <div class="project-copy">
             <p class="label">Acessibilidade urbana</p><h3>Últimos 50 Metros</h3>
             <p>Registre barreiras na calçada, na travessia e no embarque. Acompanhe a correção até a próxima vistoria.</p>
@@ -100,7 +160,7 @@
           </div>
         </article>
         <article class="project library">
-          <a class="preview" href="https://ykauttiz.github.io/biblioteca/"><img src="biblioteca.webp" width="1280" height="800" loading="lazy" alt="Abrir Biblioteca. Um volume de marfim entre lombadas cinza."></a>
+          <a class="preview" href="https://ykauttiz.github.io/biblioteca/"><img src="biblioteca.webp" width="1280" height="800" loading="lazy" alt="Abrir Biblioteca. Um volume de marfim entre lombadas cinza."><span class="poster" aria-hidden="true"><div class="edition-art"><small>VOL. 01</small><span>Sobre o<br><em>amor</em></span><small>KAUÊ IGOR</small></div></span></a>
           <div class="project-copy">
             <p class="label">Leitura</p><h3>Biblioteca</h3>
             <p>Abra o único livro em cores. Arraste uma página pela borda e ouça a trilha escolhida pelo horário de Brasília.</p>
@@ -131,6 +191,21 @@
   </main>
   <footer class="shell masthead"><strong>Kauê · ykauttiz</strong><a href="https://github.com/ykauttiz/ykauttiz/blob/main/ROADMAP.md">Entregas e testes ↗</a></footer>
   <script>
+    const minimize = matchMedia("(prefers-reduced-motion: reduce)");
+    const landscape = document.querySelector(".landscape");
+    const precise = matchMedia("(hover:hover) and (pointer:fine)");
+    landscape.addEventListener("pointermove", event => {
+      if (minimize.matches || !precise.matches) return;
+      const box = landscape.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - .5;
+      const y = (event.clientY - box.top) / box.height - .5;
+      landscape.style.setProperty("--look-x", (x * 14) + "px");
+      landscape.style.setProperty("--look-y", (y * 10) + "px");
+    });
+    landscape.addEventListener("pointerleave", () => {
+      landscape.style.removeProperty("--look-x");
+      landscape.style.removeProperty("--look-y");
+    });
     const topics = document.querySelector("#topics");
     const cards = [...document.querySelectorAll(".project")];
     function filterProjects(button) {
@@ -146,10 +221,27 @@
     }
     topics.addEventListener("click", event => {
       const button = event.target.closest("button");
-      if (button) filterProjects(button);
+      if (!button || button.getAttribute("aria-pressed") === "true") return;
+      filterProjects(button);
+      if (minimize.matches || !Element.prototype.animate) return;
+      cards.filter(card => !card.hidden).forEach((card,index) => {
+        card.getAnimations().filter(effect => effect.id === "reorder").forEach(effect => effect.cancel());
+        card.animate([{opacity:.3,transform:"translateY(14px)"},{opacity:1,transform:"none"}],
+          {id:"reorder",duration:370,delay:45*index,fill:"backwards",easing:"cubic-bezier(.2,.8,.25,1)"});
+      });
     });
     filterProjects(topics.querySelector("button"));
     topics.hidden = false;
+    if ("IntersectionObserver" in window && !minimize.matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("in-frame");
+          observer.unobserve(entry.target);
+        }
+      },{threshold:.08});
+      cards.forEach(card => observer.observe(card));
+    }
   </script>
 </body>
 </html>

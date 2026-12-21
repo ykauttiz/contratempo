@@ -46,13 +46,13 @@ summary { cursor: pointer; padding-block: .7rem; min-height: 44px }
 footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
-  .intro { animation: enter .45s ease-out both }
+
   .preview img { transition: transform .25s ease-out }
   details[open] p { animation: enter .18s ease-out both }
   @keyframes enter { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .preview:hover img { transform: scale(1.025) }
+
 }
 
 /* A preferência só afeta a tela. O relatório impresso preserva sua paleta. */
@@ -121,7 +121,7 @@ footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
 :root:not([data-theme=light]) {background:#0d0e10;--gold:#ff8561;--line:#343438;--muted:#c5c2bf}
 :root:not([data-theme=light]) .project {background:#17181b}
 .intro {position:relative;isolation:isolate;padding-block:clamp(2.5rem,6vw,6rem)}
-.summit {position:absolute;right:0;top:50%;translate:0 -50%;width:46%;height:90%;object-fit:cover;object-position:50% 43%;z-index:-1;border-radius:1rem}
+
 .intro h1 {font-size:clamp(2.5rem,6.8vw,6rem);letter-spacing:-.055em}
 .intro>p:not(.label) {max-width:min(42ch,49%)}
 .primary,.project,.brand span {border-radius:12px}
@@ -141,13 +141,13 @@ footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
  .intro {display:flex;flex-direction:column;align-items:flex-start}
  .intro h1 {font-size:clamp(2.55rem,11vw,4.8rem)}
  .intro>p:not(.label) {max-width:100%}
- .summit {position:static;translate:none;order:1;height:clamp(10rem,52vw,20rem);width:100%;margin-top:2rem;object-position:50% 39%}
+ 
  #topics button {font-size:.84rem;padding-inline:.8rem}
 }
 @media(prefers-reduced-motion:no-preference){
- .summit {animation:altitude 1.1s cubic-bezier(.17,.81,.25,1) both}
+ 
  @keyframes altitude {from{opacity:.2;clip-path:inset(12% 6% round 20px)}to{opacity:1;clip-path:inset(0 round 16px)}}
- .project {animation:enter .36s ease-out both;transition:border-color .22s,box-shadow .22s}
+ .project {transition:border-color .22s,box-shadow .22s}
  .project:hover,.project:focus-within {border-color:var(--accent);box-shadow:0 15px 40px #0002}
  #topics button,.primary {transition:transform .18s,background-color .25s}
  #topics button:active,.primary:active {transform:scale(.97)}
@@ -158,4 +158,71 @@ footer.masthead { border-top: 1px solid var(--line); border-bottom: 0 }
 .project .network-stat {flex-wrap:wrap}
 @media(min-width:701px) and (max-width:940px){
  .intro h1 {font-size:6.1vw}
+}
+
+/* Galeria editorial. A imagem real permanece sob a capa de cada ferramenta. */
+:root:not([data-theme=light]) {background:#0b0b0d;--gold:#ff764c}
+.masthead .brand span {background:var(--gold);border:0;color:#171315;border-radius:50%}
+:root[data-theme=light] .brand span {color:white}
+.intro {padding-block:clamp(3rem,7vw,6rem)}
+.intro .label {letter-spacing:.19em}
+.intro h1 {font-size:clamp(3rem,7.9vw,7.6rem);line-height:.97;letter-spacing:-.067em;margin:.22em 0}
+.intro h1 .title-row {display:block;color:inherit}
+.title-row b {color:var(--gold);font-weight:400}
+.intro .primary {border-radius:40px;gap:2rem;padding:.85rem 1.45rem}
+.landscape {position:absolute;inset:5% 0 5% auto;width:47%;overflow:hidden;border-radius:48% 48% 18px 18px;background:#040405}
+.summit,.orbits {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.orbits,.horizon {pointer-events:none}
+.horizon {position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,#0008)}
+#selecionados {letter-spacing:-.04em;margin-bottom:.4em}
+#topics {padding-bottom:.6rem}
+.projects {gap:clamp(1.2rem,2.4vw,2rem)}
+.project {border-radius:18px}
+.project-copy {border-top:1px solid var(--line);padding:clamp(1.2rem,2.8vw,2rem)}
+.project .preview {position:relative;isolation:isolate;overflow:hidden;display:block}
+.preview img {object-fit:cover}
+.poster {position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.project .preview:is(:hover,:focus-visible) .poster {opacity:0}
+.poster svg {height:96%;width:95%}
+.field .poster {background:radial-gradient(ellipse,#25614d,#0c342d)}
+.access .poster {background:radial-gradient(ellipse,#2c416d,#0b1729)}
+.music .poster {background:#f1b55a}
+.record-art,.sleeve-art {position:absolute;aspect-ratio:1;width:45%;box-shadow:0 8px 22px #32160c54}
+.record-art {left:45%;border-radius:50%;background:repeating-radial-gradient(transparent 0 3px,#fff2 3px 4px),conic-gradient(#181516,#534c45,#181516,#4a413a,#181516)}
+.record-art i {display:block;position:absolute;inset:32%;border-radius:50%;background:radial-gradient(#161414 0 7%,transparent 8%),conic-gradient(#f7c770 0 36%,#d75d37 36% 67%,#ec9d55 67%)}
+.sleeve-art {left:15%;background:linear-gradient(135deg,#361d1e,#893f29);color:#ffe6ad;font:italic clamp(1.3rem,3.1vw,3rem)/.95 Georgia,serif;letter-spacing:-.04em;padding:4%;display:flex;flex-direction:column;justify-content:space-between}
+.poster small {font:600 clamp(.5rem,1vw,.75rem) monospace;letter-spacing:.06em}
+.accounts .poster {background:radial-gradient(ellipse at 75% 10%,#1c6579,#0b1930)}
+.ticket-art {width:48%;background:#f2f6fe;color:#142d49;display:grid;padding:4%;gap:.38em;font:500 clamp(.71rem,1.35vw,1rem)/1.1 monospace;text-align:right;box-shadow:0 15px 38px #0006;rotate:-5deg;border-radius:4px}
+.ticket-art small {text-align:left;padding-bottom:.5em;border-bottom:1px dashed #8091ae}
+.ticket-art strong {border-top:1px dashed #8091ae;font-size:1.25em;padding-top:.45em}
+.library .poster {background:radial-gradient(ellipse at center,#71472e,#1c1310)}
+.edition-art {width:29%;aspect-ratio: .69;box-shadow:inset 4px 0 3px #72411164,0 16px 24px #140906aa;background:linear-gradient(110deg,#efdbb4,#fff4d5);color:#4e251a;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding:2.4% 0;font:clamp(.86rem,2vw,1.55rem)/.94 Georgia,serif;rotate:6deg;border-radius:2px 6px 6px 2px}
+.edition-art em {font-size:1.6em;color:#963731}
+.edition-art small {font-size:clamp(.38rem,.72vw,.6rem)}
+@media(max-width:700px){
+ .intro h1 {font-size:clamp(3.5rem,14vw,5.5rem)}
+ .landscape {position:relative;inset:auto;order:1;width:100%;height:clamp(12rem,65vw,23rem);margin-top:2rem;border-radius:50% 50% 12px 12px}
+ .summit {object-position:50% 35%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .landscape {animation:open-land .95s cubic-bezier(.24,.82,.2,1) backwards}
+ @keyframes open-land {from{opacity:0;clip-path:inset(35% 30% round 50%)}to{clip-path:inset(0 round 0)}}
+ .summit {transform:scale(1.045) translate(var(--look-x,0px),var(--look-y,0px));transition:transform .5s cubic-bezier(.18,.74,.25,1)}
+ .orbits {translate:calc(-1 * var(--look-x,0px)) calc(-1 * var(--look-y,0px));transition:translate .5s ease-out}
+ .orbits ellipse {stroke-dasharray:1;animation:orbit-stroke 2.4s .4s ease-in-out backwards}
+ .orbits ellipse+ellipse {animation-delay:.7s}
+ @keyframes orbit-stroke {from {stroke-dashoffset:1}}
+ .title-row {animation:print-title .85s cubic-bezier(.17,.78,.23,1) backwards}
+ .title-row+.title-row {animation-delay:.11s}
+ @keyframes print-title {from{clip-path:inset(0 0 100%);translate:0 .45em}to{clip-path:inset(-15%)}}
+ .intro p:not(.label),.intro .primary {animation:enter .7s .33s backwards}
+ .poster {transition:opacity .4s,scale .55s}
+ .preview:is(:hover,:focus-visible) .poster {scale:1.055}
+ .in-frame .record-art {animation:slide-vinyl 1.1s cubic-bezier(.22,.8,.16,1) backwards}
+ @keyframes slide-vinyl {from{transform:translateX(-65%) rotate(-90deg)}}
+ .in-frame :is(.ticket-art,.edition-art,.poster svg) {animation:art-arrives .72s cubic-bezier(.18,.8,.3,1) backwards}
+ @keyframes art-arrives {from{opacity:0;translate:0 12%;rotate:0deg}}
+ .in-frame .network-rule span {animation:scale-bar .82s ease-out both;transform-origin:left}
+ @keyframes scale-bar {from{scale:0 1}}
 }
